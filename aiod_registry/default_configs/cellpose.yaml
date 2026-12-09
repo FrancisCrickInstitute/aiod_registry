@@ -2,7 +2,7 @@
 diameter: 0
 segment_channel: 0
 nucleus_channel: 0
-do_3D: false
+do_3D: true
 stitch_threshold: 0.0
 cellprob_threshold: 0.0
 flow_threshold: 0.4

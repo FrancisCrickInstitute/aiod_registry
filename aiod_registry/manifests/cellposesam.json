@@ -61,8 +61,8 @@
     {
       "name": "3D Segmentation",
       "arg_name": "do_3D",
-      "value": false,
-      "tooltip": "Whether to do 3D segmentation. If True, will try to segment in 3D (XY, XZ, YZ). If False, will segment in 2D and combine with stitch_threshold."
+      "value": true,
+      "tooltip": "Whether to segment the stack in 3D. If True, the model runs on XY, XZ and YZ slices and combines them, which is much slower than 2D; set Anisotropy if Z spacing is coarser than XY. If False, each slice is segmented in 2D, and slices are joined into 3D objects only if Stitch Threshold is above 0. 2D with stitching can work better when Z spacing is much coarser than XY. Ignored for single-slice images."
     },
     {
       "name": "Resample",
@@ -74,7 +74,7 @@
       "name": "Stitch Threshold",
       "arg_name": "stitch_threshold",
       "value": 0.0,
-      "tooltip": "Threshold for stitching 2D segmentations together. Value is the IoU that constitutes an overlap and thus merge. Only used if do_3D is False and >0."
+      "tooltip": "Only used if 3D Segmentation is False. Joins masks in consecutive slices into one object when their overlap (IoU) is at least this value. 0 keeps each slice's masks separate. Ignored for single-slice images."
     },
     {
       "name": "Cellprob Threshold",
@@ -99,7 +99,7 @@
       "arg_name": "anisotropy",
       "value": null,
       "dtype": "float",
-      "tooltip": "Optional rescaling factor for Z (e.g. set to 2.0 if Z is sampled half as dense as X or Y). Only used if do_3D is True."
+      "tooltip": "Only used if 3D Segmentation is True. Ratio of Z spacing to XY pixel size, used to rescale Z (e.g. 2.0 if Z is sampled half as densely as X or Y)."
     },
     {
       "name": "Channel axis",
