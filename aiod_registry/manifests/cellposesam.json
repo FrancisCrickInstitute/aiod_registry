@@ -29,7 +29,33 @@
     ]
   },
   "versions": {
+    "cpsam_v2": {
+      "metadata": {
+        "description": "Cellpose-SAM retrained in 2026 to give fewer spurious masks in low-contrast regions. Cellpose's default model since v4.2.",
+        "url": "https://cellpose.readthedocs.io/en/latest/models.html"
+      },
+      "tasks": {
+        "cyto": {
+          "locations": [
+            {
+              "location": "https://huggingface.co/mouseland/cellpose-sam/resolve/main/cpsam_v2"
+            }
+          ]
+        },
+        "nuclei": {
+          "locations": [
+            {
+              "location": "https://huggingface.co/mouseland/cellpose-sam/resolve/main/cpsam_v2"
+            }
+          ]
+        }
+      }
+    },
     "cpsam": {
+      "metadata": {
+        "description": "The original Cellpose-SAM model (April 2025). Use it to reproduce earlier results.",
+        "url": "https://cellpose.readthedocs.io/en/latest/models.html"
+      },
       "tasks": {
         "cyto": {
           "locations": [
